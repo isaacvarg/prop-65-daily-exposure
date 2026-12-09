@@ -15,10 +15,12 @@ type Product struct {
 // scientific committee on consumer safety (SCCS)
 // THE SCCS NOTES OF GUIDANCE FOR THE TESTING OF
 // COSMETIC INGREDIENTS AND THEIR SAFETY EVALUATION
-// 12TH REVISION page 27 Table 3A.
+// 12TH REVISION (SCCS/1647/22, corrigendum 2 of 21 December 2023) page 27 Table 3A.
+// deodorant-spray is the amount leaving the can, so it includes the inhaled
+// fraction (Table 3A footnote 3): a worst case for dermal exposure.
 // url: https://health.ec.europa.eu/document/download/32a999f7-d820-496a-b659-d8c296cc99c1_en?filename=sccs_o_273_final.pdf
 var products = map[string]Product{
-	"shower-gel":          {AmountAppliedDaily: 18.64, RententionFactor: 0.01},
+	"shower-gel":          {AmountAppliedDaily: 18.67, RententionFactor: 0.01},
 	"shampoo":             {AmountAppliedDaily: 10.46, RententionFactor: 0.01},
 	"hair-styling":        {AmountAppliedDaily: 4.00, RententionFactor: 0.10},
 	"body-lotion":         {AmountAppliedDaily: 7.82, RententionFactor: 1.00},
@@ -26,7 +28,7 @@ var products = map[string]Product{
 	"hand-cream":          {AmountAppliedDaily: 2.16, RententionFactor: 1.00},
 	"liquid-foundation":   {AmountAppliedDaily: 0.51, RententionFactor: 1.00},
 	"lip-products":        {AmountAppliedDaily: 0.057, RententionFactor: 1.00},
-	"deodorant-non-spray": {AmountAppliedDaily: 6.54, RententionFactor: 1.00},
+	"deodorant-non-spray": {AmountAppliedDaily: 1.50, RententionFactor: 1.00},
 	"deodorant-spray":     {AmountAppliedDaily: 6.54, RententionFactor: 1.00},
 }
 
@@ -46,7 +48,7 @@ func PromptProductCategoryChoice() (Product, error) {
 	fmt.Println("7. Liquid foundation")
 	fmt.Println("8. Lip products")
 	fmt.Println("9. Deodorant (non-spray)")
-	fmt.Println("10. Deodorant Dpray")
+	fmt.Println("10. Deodorant spray")
 	fmt.Print("\nWhat is your choice?: ")
 
 	var choice int
