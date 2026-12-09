@@ -48,7 +48,7 @@ func PromptProductCategoryChoice() (Product, error) {
 	fmt.Println("7. Liquid foundation")
 	fmt.Println("8. Lip products")
 	fmt.Println("9. Deodorant (non-spray)")
-	fmt.Println("10. Deodorant Dpray")
+	fmt.Println("10. Deodorant spray")
 	fmt.Print("\nWhat is your choice?: ")
 
 	var choice int
